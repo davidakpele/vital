@@ -19,7 +19,7 @@ const App = () => {
 
  const fetchAccounts = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/accounts');
+      const response = await fetch('http://localhost:3100/api/accounts');
       const data = await response.json();
       await new Promise(resolve => setTimeout(resolve, 2000));
       setAccounts(data);
