@@ -7,6 +7,7 @@ import MainContent from './components/MainContent';
 const App = () => {
   const [accounts, setAccounts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const hasFetchedRef = useRef(false);
 
   useEffect(() => {
@@ -17,9 +18,9 @@ const App = () => {
     }
   }, []);
 
- const fetchAccounts = async () => {
+  const fetchAccounts = async () => {
     try {
-      const response = await fetch('http://localhost:3100/api/accounts');
+      const response = await fetch('https://vital-giip.onrender.com/api/accounts');
       const data = await response.json();
       await new Promise(resolve => setTimeout(resolve, 2000));
       setAccounts(data);
@@ -32,9 +33,12 @@ const App = () => {
 
   return (
     <div className="app">
-      <Header />
+      <Header 
+        onMenuClick={() => setSidebarOpen(!sidebarOpen)} 
+        sidebarOpen={sidebarOpen}
+      />
       <div className="main-container">
-        <Sidebar />
+        <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         <MainContent accounts={accounts} loading={loading} />
       </div>
     </div>

@@ -54,6 +54,54 @@ body {
   gap: 12px;
 }
 
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  color: #04396d;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  border-radius: 8px;
+}
+
+.mobile-menu-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.mobile-menu-btn:hover {
+  background: #f3f4f6;
+}
+
+.mobile-menu-btn:active {
+  background: #e5e7eb;
+}
+
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 98;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .logo-icon {
   width: 36px;
   height: 36px;
@@ -370,14 +418,14 @@ body {
 }
 
 .info-banner {
-  background: #f0f7ff; /* Lighter blue to match screenshot */
+  background: #f0f7ff;
   border: 1px solid #d1e9ff;
   border-radius: 12px;
   padding: 16px 20px;
   display: flex;
   gap: 16px;
   margin-bottom: 32px;
-  align-items: flex-start; /* Keeps icon at the top of the first line */
+  align-items: flex-start;
 }
 
 .info-icon {
@@ -385,7 +433,7 @@ body {
   height: 22px;
   flex-shrink: 0;
   color: #004085;
-  margin-top: 2px; /* Fine-tune icon to center with the title text */
+  margin-top: 2px;
 }
 
 .info-content {
@@ -395,10 +443,10 @@ body {
 
 .info-title {
   font-size: 15px;
-  font-weight: 700; /* Bolder as per image */
+  font-weight: 700;
   color: #003366;
-  margin: 0 0 4px 0; /* Tight margin to keep text close */
-  display: block; /* Ensures title starts the line */
+  margin: 0 0 4px 0;
+  display: block;
 }
 
 .info-text {
@@ -465,7 +513,7 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 12px; /* Consistent spacing between rows */
+  gap: 12px;
   z-index: 2;
 }
 
@@ -622,7 +670,6 @@ body {
   margin-left: 4px;
 }
 
-/* Optional: Slight blue tint for international icon boxes */
 .bank-logo-box.intl-bg {
   background: #f0f7ff;
   color: #2e90fa;
@@ -674,6 +721,73 @@ body {
   border-top: 1px solid #e5e7eb;
 }
 
+.section-header-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.loaded-badge {
+  background: #e0f2f1;
+  color: #00796b;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+}
+
+.empty-state-container {
+  padding: 60px 20px;
+  text-align: center;
+  background: #fbfcfd;
+  border: 1px dashed #cfd8dc;
+  border-radius: 12px;
+}
+
+.empty-state-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  color: #90a4ae;
+}
+
+.empty-state-container h3 {
+  color: #04396d;
+  margin-bottom: 8px;
+}
+
+.empty-state-container p {
+  color: #607d8b;
+  max-width: 300px;
+  margin: 0 auto;
+  font-size: 14px;
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px;
+  color: #04396d;
+}
+
+.spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #04396d;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 12px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
 @media (max-width: 1200px) {
   .content-wrapper {
     grid-template-columns: 1fr;
@@ -684,12 +798,12 @@ body {
     max-height: none;
   }
 }
+
 @media(max-width: 500px){
   .holder-name{
     margin-top:2px
   }
   .bank-name {
-    
     font-size:15px
   }
   .set-primary-link {
@@ -700,9 +814,14 @@ body {
     bottom: 15px;
     width: 80px;
     height: 100px;
+  }
 }
-}
+
 @media (max-width: 1000px) {
+  .mobile-menu-btn {
+    display: flex;
+  }
+
   .header {
     padding: 0 16px;
     height: 56px;
@@ -758,11 +877,12 @@ body {
   .sidebar {
     position: fixed;
     left: -260px;
-    top: 56px;
-    height: calc(100vh - 56px);
-    z-index: 50;
-    transition: left 0.3s;
+    top: 0;
+    height: 100vh;
+    z-index: 99;
+    transition: left 0.3s ease;
     box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+    padding-top: 56px;
   }
 
   .sidebar.open {
@@ -821,143 +941,4 @@ body {
   .account-card {
     padding: 16px;
   }
-
-  .account-icon {
-    width: 40px;
-    height: 40px;
-  }
-
-  .account-icon svg {
-    width: 20px;
-    height: 20px;
-  }
-
-  .account-name {
-    font-size: 15px;
-  }
-
-  .account-holder {
-    font-size: 13px;
-  }
-
-  .account-number {
-    font-size: 13px;
-    padding: 8px 12px;
-    width: 100%;
-  }
-
-  .account-header {
-    flex-wrap: wrap;
-  }
-
-  .account-actions {
-    width: 100%;
-    justify-content: flex-end;
-  }
-
-  .account-footer {
-    font-size: 12px;
-    gap: 8px;
-  }
-
-  .set-primary-btn {
-    width: 100%;
-    margin-left: 0;
-    margin-top: 8px;
-  }
-
-  .account-details {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .currency-badge {
-    align-self: flex-start;
-  }
-
-  .help-card {
-    padding: 20px;
-  }
-
-  .help-title {
-    font-size: 18px;
-  }
-
-  .help-text {
-    font-size: 13px;
-  }
-}
-.logo-icon svg {
-  width: 0.75rem; 
-  height: 0.75rem;
-}
-
-/* Container for title + badge */
-.section-header-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-/* Loaded Badge Style */
-.loaded-badge {
-  background: #e0f2f1;
-  color: #00796b;
-  font-size: 10px;
-  font-weight: 800;
-  padding: 2px 8px;
-  border-radius: 4px;
-  letter-spacing: 0.05em;
-}
-
-/* Empty State Styling */
-.empty-state-container {
-  padding: 60px 20px;
-  text-align: center;
-  background: #fbfcfd;
-  border: 1px dashed #cfd8dc;
-  border-radius: 12px;
-}
-
-.empty-state-icon {
-  width: 64px;
-  height: 64px;
-  margin: 0 auto 16px;
-  color: #90a4ae;
-}
-
-.empty-state-container h3 {
-  color: #04396d;
-  margin-bottom: 8px;
-}
-
-.empty-state-container p {
-  color: #607d8b;
-  max-width: 300px;
-  margin: 0 auto;
-  font-size: 14px;
-}
-
-.loading-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 40px;
-  color: #04396d;
-}
-
-.spinner {
-  width: 30px;
-  height: 30px;
-  border: 3px solid #f3f3f3;
-  border-top: 3px solid #04396d;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin-bottom: 12px;
-}
-
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
 }
