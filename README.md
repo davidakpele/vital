@@ -217,6 +217,11 @@ docker-compose up --build -d
 
 ---
 
+## ONCE YOU SUCCESSFULLY GET THE PROJECT STRUCTURE AND RUN THE DOCKER COMMAND. OPEN YOUR BROWSER FOR TEST
+
+```Ngnix api-gateway url to the application
+http://localhost:3100
+```
 ## 📡 API Endpoints
 
 ### `GET /api/accounts`
